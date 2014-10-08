@@ -6,7 +6,8 @@ string str;
 StandardLibrary::FormatTo(str, "{0}--#--{1,8}--#--{2}", 100, -40.2f, " String ");
 ``` 
 
-and then, str is:# ## ### 
+and then, str is:
+
 ```
 100--#--  -40.20--#-- String
 ```
