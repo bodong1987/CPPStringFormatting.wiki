@@ -1,18 +1,25 @@
 Welcome to the CPPFormatLibrary wiki!
 
 this simple project is a C++ format library, it use .net style to format string. if you have used C++/CLI or C#, you will be very familiar with this code:
-`string str;
- StandardLibrary::FormatTo(str, "{0}--#--{1,8}--#--{2}", 100, -40.2f, " String ");` 
+```
+string str;
+StandardLibrary::FormatTo(str, "{0}--#--{1,8}--#--{2}", 100, -40.2f, " String ");
+``` 
 
-and then, str is:
-`100--#--  -40.20--#-- String `
+and then, str is:# ## ### 
+```
+100--#--  -40.20--#-- String
+```
 
 this library is a cross-platform libary, i have compiled it under windows, macos, linux with msvc, g++ and xcode darwin C++ with c++ 11 support or with out c++ 11 support. and in most case, it will be 2x fast than c sprintf and it is thread safe.
 
 this project design like boost, it is a header only project. if you want to use it, you only have to include the main Format.hpp.
 
 this is a test useage:
-`// Test
+
+
+``` 
+// Test
 #include "Format.hpp"
 
 #include "Format/ProgressTimer.hpp"
@@ -106,10 +113,11 @@ int main()
 
     return 0;
 }
-`
+```
 
 the release output:
-`0x64
+```
+0x64
 Test20, -10.0050,  X ,  X
 10028 FLElapse:0.0896266
 10028 CLElapse:0.270948
@@ -118,13 +126,15 @@ Test20, -10.0050,  X ,  X
 8908 FLElapse:0.129378
 10176 CLElapse:0.329533
 9432 CLElapse:0.344293
-8908 CLElapse:0.345957`
+8908 CLElapse:0.345957
+```
 
 this project can be integrated to your project very easy, this is an example demonstrate that how to integrate it to Unreal Engine 3/4.
 
 // File : UnFormat.h
 
-`// created by bodong
+```
+// created by bodong
 #pragma once
 
 #include <Format.hpp>
@@ -210,10 +220,12 @@ typedef FormatLibrary::Algorithm::TGlobalPatternStorage< FUnrealFormatPolicy > F
     FL_ENUM_SCALARS(_UE_FL_EXPORT_FOR_STRING)
 
 
-`
+```
 
 // File: UnFormatPost.h
-`// add by bodong
+
+```
+// add by bodong
 #pragma once
 
 namespace FormatLibrary
@@ -255,14 +267,17 @@ namespace FormatLibrary
             return true;
         }
     };
-}`
+}
+```
 
+```
 // File: Readmet.txt
-`1.add UnFormat.h and UnFormatPost.h to Core/Inc
+1.add UnFormat.h and UnFormatPost.h to Core/Inc
 2.add #include "UnFormat.h" to the beginnng of UnString.h
 3.add _IMPLEMENT_FORMAT_FOR_FSTRING(); to the public area for FString class content
 4.add #include "UnFormatPost.h" after UnName.h
-5.enjoy it!!`
+5.enjoy it!!
+```
 
 and then in UnrealEngine, FString have a static member function FormatTo and a normal member function Format, it can be used to format all kinds of types to FString linke FString::Printf.
 
