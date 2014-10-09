@@ -152,7 +152,13 @@ public:
     typedef FormatLibrary::Utility::TAutoArray<FormatPattern,0xF,0>             PatternListType;
     typedef PatternListType::ConstIterator                                      PatternIterator;
     typedef TMap<SizeType, PatternListType>                                     PatternMapType; 
+
+#if FL_WITH_THREAD_LOCAL || !FL_WITH_MULTITHREAD
+    typedef FormatLibrary::Utility::CriticalSectionNone                         CriticalSectionType;
+#else
     typedef FormatLibrary::System::CriticalSection                              CriticalSectionType;
+#endif
+
     typedef FormatLibrary::StandardLibrary::TDefaultStringHasher<CharType>      HasherType;
     typedef std::runtime_error                                                  ExceptionType;
 
