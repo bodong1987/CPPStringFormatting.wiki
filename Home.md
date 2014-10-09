@@ -25,6 +25,8 @@ this is a test useage:
 
 #include "Format/ProgressTimer.hpp"
 
+#define TEST_PERFORMANCE_IN_TOOLS 0
+
 using namespace FormatLibrary;
 
 #include <iostream>
@@ -43,7 +45,7 @@ void TestProfile()
             string str;
             StandardLibrary::FormatTo(str, "{0}--#--{1,8}--#--{2}", 100, -40.2f, " String ");
             StandardLibrary::FormatTo(str, "{0}--#--{1,8}--#--{1}", 100, -40.2f);
-            StandardLibrary::FormatTo(str, "{0}--#--{1,8}--#--{3}", 100, -40.2f);
+            StandardLibrary::FormatTo(str, "{0}--#--{1,8}--#--{3}", 100, -40.2f, std::string("xxx"));
         }
     }
 
@@ -51,6 +53,7 @@ void TestProfile()
 #define sprintf_s sprintf
 #endif
 
+#if !TEST_PERFORMANCE_IN_TOOLS
     {
         Profile::ProgressTimer Timer("CL");
 
@@ -66,9 +69,10 @@ void TestProfile()
             str = szBuf;
         }
     }
+#endif
 }
 
-#if FL_PLATFORM_HAS_CPP11 && FL_COMPILER_MSVC
+#if FL_PLATFORM_HAS_CPP11 && (FL_COMPILER_MSVC||FL_PLATFORM_MACOS)
 #include <thread>
 
 void TestProfileMultiThread()
@@ -108,26 +112,29 @@ int main()
 
     TestProfile();
     
-#if FL_PLATFORM_HAS_CPP11 && FL_COMPILER_MSVC
+#if FL_PLATFORM_HAS_CPP11 && (FL_COMPILER_MSVC||FL_PLATFORM_MACOS)
     TestProfileMultiThread();
 #endif
 
     return 0;
 }
+
 ```
 
 the release output:
 ```
 0x64
 Test20, -10.0050,  X ,  X
-10028 FLElapse:0.0896266
-10028 CLElapse:0.270948
-9432 FLElapse:0.115886
-10176 FLElapse:0.127729
-8908 FLElapse:0.129378
-10176 CLElapse:0.329533
-9432 CLElapse:0.344293
-8908 CLElapse:0.345957
+0x64
+Test20, -10.0050,  X ,  X
+1920 FLElapse:0.0762746
+1920 CLElapse:0.269722
+1636 FLElapse:0.0756153
+7732 FLElapse:0.0766446
+7956 FLElapse:0.0762051
+7956 CLElapse:0.285714
+1636 CLElapse:0.288648
+7732 CLElapse:0.289193
 ```
 
 this project can be integrated to your project very easy, this is an example demonstrate that how to integrate it to Unreal Engine 3/4.
